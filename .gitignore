@@ -1,0 +1,5 @@
+# Cloned source repos (other people's code) and private prep notes stay local.
+src/
+notes/
+PLAN.md
+SPEC.md

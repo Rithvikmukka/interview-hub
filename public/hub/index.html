@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Interview Hub</title>
+<script>
+try { var t = localStorage.getItem('ihub.theme'); if (t === 'light' || t === 'dark') document.documentElement.setAttribute('data-theme', t); } catch (e) {}
+</script>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <a class="brand" href="#home"><span class="brand-mark">IH</span> Interview Hub</a>
+  <nav class="top-nav" aria-label="Main">
+    <a href="../index.html">Portfolio</a>
+    <a href="#home">Projects</a>
+    <a href="#basics">Basics</a>
+    <a href="#drill">Mixed drill</a>
+    <a href="#drill/weak">Weak cards</a>
+    <button type="button" id="theme-toggle" class="btn ghost" aria-label="Toggle light and dark theme">Theme</button>
+  </nav>
+</header>
+<main id="main"><div id="app"></div></main>
+<footer class="foot" id="foot"></footer>
+
+<script src="js/data/foundations.js"></script>
+<script src="js/data/ev.js"></script>
+<script src="js/data/gigcare.js"></script>
+<script src="js/data/sdn.js"></script>
+<script src="js/sims/ev.js"></script>
+<script src="js/sims/gigcare.js"></script>
+<script src="js/sims/sdn.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

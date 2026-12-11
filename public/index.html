@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rithvik Mukka · Networks and distributed systems</title>
+<meta name="description" content="Rithvik Mukka, Computer Science undergraduate. Projects in software-defined networking, distributed systems and parametric insurance.">
+<script>
+try { var t = localStorage.getItem('ihub.theme'); if (t === 'light' || t === 'dark') document.documentElement.setAttribute('data-theme', t); } catch (e) {}
+</script>
+<link rel="stylesheet" href="assets/portfolio.css">
+</head>
+<body>
+<a class="skip" href="#work">Skip to work</a>
+
+<header class="bar">
+  <a class="mark" href="#top">RM</a>
+  <nav aria-label="Sections">
+    <a href="#work">Work</a>
+    <a href="#more">More</a>
+    <a href="#about">About</a>
+    <a href="hub/index.html">Study notes</a>
+    <button type="button" id="theme" class="themebtn" aria-label="Switch light or dark theme">Theme</button>
+  </nav>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <p class="kicker">Computer Science, Amrita Vishwa Vidyapeetham · B.Tech 2023–2027</p>
+    <h1>Rithvik Mukka</h1>
+    <p class="claim">I build networks and distributed systems, and I test what happens when parts of them fail.</p>
+    <p class="sub">Most of my work is about keeping things correct under pressure: urgent traffic on a congested emergency network, bookings across computers that crash, and money paid out automatically without letting fraud through.</p>
+    <ul class="links">
+      <li><a href="https://github.com/Rithvikmukka" rel="noopener">GitHub</a></li>
+      <li><a href="https://www.linkedin.com/in/rithvik-mukka" rel="noopener">LinkedIn</a></li>
+      <li><a href="mailto:rithvikmukka@gmail.com">rithvikmukka@gmail.com</a></li>
+    </ul>
+    <p class="status"><span>Interested in</span> network engineering · systems engineering · software development</p>
+  </section>
+
+  <section id="work" class="work" aria-labelledby="work-h">
+    <h2 id="work-h" class="sec"><span>01</span> Selected work</h2>
+
+    <article class="case">
+      <div class="case-text">
+        <p class="meta">Oct 2026 · team of four · I wrote most of the code</p>
+        <h3>SDN-based emergency communication network</h3>
+        <p class="lede">An emulated network for two flooded districts: 20 switches and 24 endpoints across command centres, hospitals, field bases and shelters. An operator picks a mode such as <i>evacuation</i>, and a central controller reprograms routes, bandwidth guarantees and access rules on every switch, checking each one and rolling back if something fails.</p>
+        <dl class="figs">
+          <div><dt>69.3% → 100%</dt><dd>urgent messages delivered on time under heavy bulk traffic, before and after switching to evacuation mode</dd></div>
+          <div><dt>215 → 3.4 ms</dt><dd>p95 delay for those messages</dd></div>
+          <div><dt>0.74–1.05 s</dt><dd>to recover after an access switch fails</dd></div>
+          <div><dt>552</dt><dd>endpoint pairs verified live, plus 198 offline tests</dd></div>
+        </dl>
+        <p><b>My part.</b> The Ryu controllers, the policy engine (admission control so bandwidth promises actually fit, then a staged switch-by-switch rollout with read-back checks and rollback), the live test harnesses, and the operations guide.</p>
+        <p class="stack">Mininet · Open vSwitch · Ryu · OpenFlow 1.3 · Linux HTB queues · Python</p>
+        <p class="go"><a href="hub/index.html#p/sdn">How it works, from zero →</a> <a href="https://github.com/VasudevKishor/sdn-disaster-network" rel="noopener">Code</a></p>
+      </div>
+      <figure class="case-fig" aria-label="Diagram: three layers of switches across two districts, with one protected path highlighted">
+        <svg viewBox="-74 0 394 240" role="img" aria-hidden="true">
+          <g class="ln">
+            <path d="M70 40 L250 40 M70 40 L130 40 M130 40 L190 40 M190 40 L250 40 M70 40 Q160 0 250 40"/>
+            <path d="M70 40 L60 120 M70 40 L110 120 M130 40 L60 120 M130 40 L110 120 M190 40 L210 120 M190 40 L260 120 M250 40 L210 120 M250 40 L260 120"/>
+            <path d="M60 120 L30 200 M60 120 L70 200 M110 120 L70 200 M110 120 L110 200 M210 120 L210 200 M210 120 L250 200 M260 120 L250 200 M260 120 L290 200"/>
+          </g>
+          <path class="hot" d="M30 200 L60 120 L70 40 L130 40 L190 40 L260 120 L290 200"/>
+          <g class="nd">
+            <circle cx="70" cy="40" r="9"/><circle cx="130" cy="40" r="9"/><circle cx="190" cy="40" r="9"/><circle cx="250" cy="40" r="9"/>
+            <rect x="51" y="111" width="18" height="18"/><rect x="101" y="111" width="18" height="18"/><rect x="201" y="111" width="18" height="18"/><rect x="251" y="111" width="18" height="18"/>
+            <rect x="23" y="193" width="14" height="14"/><rect x="63" y="193" width="14" height="14"/><rect x="103" y="193" width="14" height="14"/><rect x="203" y="193" width="14" height="14"/><rect x="243" y="193" width="14" height="14"/><rect x="283" y="193" width="14" height="14"/>
+          </g>
+          <g class="lb"><text x="-72" y="44">backbone</text><text x="-72" y="124">aggregation</text><text x="-72" y="204">access</text><text x="30" y="232" text-anchor="middle">district A</text><text x="270" y="232" text-anchor="middle">district B</text></g>
+        </svg>
+        <figcaption>Yellow: a medical flow with a guaranteed queue on every hop.</figcaption>
+      </figure>
+    </article>
+
+    <article class="case">
+      <div class="case-text">
+        <p class="meta">Feb – Mar 2026 · Distributed Systems case study · all 11 commits mine</p>
+        <h3>Distributed EV charging slot booking</h3>
+        <p class="lede">A booking service that runs on a cluster of identical Go nodes instead of one server. It never gives one charging slot to two cars, and it keeps taking bookings when a node crashes, catches the node up when it returns, and lets new nodes join while running.</p>
+        <dl class="figs">
+          <div><dt>3 / 2 / 2</dt><dd>copies of every slot / confirmations to book / answers to read</dd></div>
+          <div><dt>1 of 2</dt><dd>simultaneous bookings for the same slot succeeds, through two different nodes, tested</dd></div>
+          <div><dt>~5 s</dt><dd>for the cluster to notice a node has died</dd></div>
+          <div><dt>9</dt><dd>build phases, each with its own test file</dd></div>
+        </dl>
+        <p><b>My part.</b> All of it: the consistent-hash ring, primary-ordered quorum writes with read repair, heartbeat failure detection, bully leader election, crash recovery and live joining, then running it across several laptops.</p>
+        <p class="stack">Go · net/http · SHA-256 hash ring · httptest · PowerShell</p>
+        <p class="go"><a href="hub/index.html#p/ev">How it works, from zero →</a> <a href="https://github.com/Rithvikmukka/Ev-charge-allocation-system" rel="noopener">Code</a></p>
+      </div>
+      <figure class="case-fig" aria-label="Diagram: three nodes on a hash ring, one slot owned by the next node clockwise">
+        <svg viewBox="0 0 320 240" role="img" aria-hidden="true">
+          <circle class="ring" cx="160" cy="118" r="82"/>
+          <path class="hot" d="M218 60 A82 82 0 0 1 242 118"/>
+          <g class="nd"><circle cx="242" cy="118" r="13"/><circle cx="119" cy="189" r="13"/><circle cx="101" cy="61" r="13"/></g>
+          <rect class="key" x="211" y="53" width="14" height="14"/>
+          <g class="lb">
+            <text x="262" y="114">node 1</text><text x="262" y="128">primary</text><text x="132" y="216">node 2 · copy</text><text x="22" y="44">node 3 · copy</text>
+            <text x="228" y="46">slot A-1</text>
+          </g>
+        </svg>
+        <figcaption>A slot belongs to the next node clockwise. The next two hold copies.</figcaption>
+      </figure>
+    </article>
+
+    <article class="case">
+      <div class="case-text">
+        <p class="meta">Mar – Jul 2026 · team of five · Guidewire DEVTrails 2026, Diamond Tier (top 15%)</p>
+        <h3>GigCare: parametric income insurance</h3>
+        <p class="lede">Weekly insurance for food-delivery riders. The price comes from the weather forecast for their area. When rain, heat or air pollution crosses a set limit, claims are created automatically, checked for fraud in three layers, and paid by UPI. Nobody fills in a form.</p>
+        <dl class="figs">
+          <div><dt>₹80–250</dt><dd>weekly premium, priced by a gradient-boosting model from an 11-feature forecast</dd></div>
+          <div><dt>3 layers</dt><dd>of fraud checks: fixed rules, a graph that finds rings of linked accounts, and XGBoost on 15 claim signals</dd></div>
+          <div><dt>&gt; 0.85</dt><dd>trust score needed for an automatic payout; lower scores wait for a person</dd></div>
+          <div><dt>6</dt><dd>services in Docker: two React apps, an Express API, a trigger engine, two Python ML services</dd></div>
+        </dl>
+        <p><b>My part.</b> Email OTP login, the Supabase data layer, the admin trigger panel and its API route, the policy purchase flow, and making figures and dates agree across the rider and admin dashboards. I also did integration testing and debugging across the pricing and fraud services.</p>
+        <p class="stack">React · Node.js / Express · Python / Flask · XGBoost · Isolation Forest · Supabase · Docker</p>
+        <p class="go"><a href="hub/index.html#p/gigcare">How it works, from zero →</a> <a href="https://github.com/Harvey-08/GigCare" rel="noopener">Code</a></p>
+      </div>
+      <figure class="case-fig" aria-label="Diagram: a claim passing through the trigger, payout formula, rules, ring graph, model and payment">
+        <svg viewBox="0 0 320 240" role="img" aria-hidden="true">
+          <g class="ln"><path d="M60 40 L60 200"/></g>
+          <g class="step">
+            <rect x="16" y="22" width="88" height="34"/><text x="60" y="44">rain ≥ 50 mm</text>
+            <rect x="16" y="76" width="88" height="34"/><text x="60" y="98">₹ formula</text>
+            <rect x="16" y="130" width="88" height="34"/><text x="60" y="152">rules</text>
+            <rect x="16" y="184" width="88" height="34"/><text x="60" y="206">ring graph</text>
+          </g>
+          <g class="ln"><path d="M104 201 L150 201 L150 147 L196 147"/></g>
+          <g class="step"><rect x="196" y="130" width="96" height="34"/><text x="244" y="152">XGBoost trust</text></g>
+          <g class="ln"><path d="M244 130 L244 96"/></g>
+          <g class="step pay"><rect x="196" y="62" width="96" height="34"/><text x="244" y="84">UPI payout</text></g>
+          <g class="lb"><text x="300" y="188" text-anchor="end">&gt; 0.85 paid</text><text x="300" y="204" text-anchor="end">0.60–0.85 held</text><text x="300" y="220" text-anchor="end">else flagged</text></g>
+        </svg>
+        <figcaption>Each automatic claim, in order. Only a trusted claim is paid at once.</figcaption>
+      </figure>
+    </article>
+  </section>
+
+  <section id="more" class="more" aria-labelledby="more-h">
+    <h2 id="more-h" class="sec"><span>02</span> More projects</h2>
+    <ul class="list">
+      <li>
+        <p class="meta">Nov 2026 · Foundations of Cyber Security</p>
+        <h3><a href="https://github.com/Rithvikmukka/Secure-medical-prescription-system" rel="noopener">Secure medical prescription system</a></h3>
+        <p>Doctors issue prescriptions as QR codes, pharmacists verify them, and patients get a read-only view. Records are encrypted with AES-256 using keys derived with PBKDF2, and every create and verify is written to an audit log. React and TypeScript, entirely in the browser.</p>
+      </li>
+      <li>
+        <p class="meta">Nov 2026 · research dashboard</p>
+        <h3><a href="https://github.com/Rithvikmukka/slam-results-observatory" rel="noopener">SLAM observatory</a></h3>
+        <p>A read-only dashboard comparing three SLAM deployments (DVM, COVINS and a custom stack) on the same recorded Webots robot journey. It shows the evidence and how much support each result has before stating any conclusion.</p>
+      </li>
+      <li>
+        <p class="meta">Oct 2026 · Foundations of AI case study · team</p>
+        <h3><a href="https://github.com/Rithvikmukka/Safe-Safar---Multi-agent-air-traffic-collision-and-avoidance-system" rel="noopener">Safe Safar</a></h3>
+        <p>A multi-agent air-traffic simulation where aircraft sense each other, predict conflicts a few seconds ahead, and reroute with A* search over a waypoint graph.</p>
+      </li>
+      <li>
+        <p class="meta">Feb 2026 · team</p>
+        <h3><a href="https://github.com/Rithvikmukka/AI-enabled-crop-disease-diagnosis-and-remediation-support" rel="noopener">AI crop disease diagnosis</a></h3>
+        <p>An offline-first app to help farmers identify crop disease and get remediation advice.</p>
+      </li>
+    </ul>
+  </section>
+
+  <section id="about" class="about" aria-labelledby="about-h">
+    <h2 id="about-h" class="sec"><span>03</span> About</h2>
+    <div class="cols">
+      <div>
+        <h3>Education</h3>
+        <p><b>B.Tech, Computer Science and Engineering</b><br>Amrita Vishwa Vidyapeetham, Coimbatore<br><span class="muted">2023 – expected 2027</span></p>
+        <h3>Recognition</h3>
+        <p><b>Guidewire DEVTrails Hackathon 2026</b>, Diamond Tier (top 15% of teams), with GigCare.</p>
+        <p><b>Mood-Based Yoga Asana Recommendations</b>, dataset publication, IEEE DataPort, 2025.</p>
+      </div>
+      <div>
+        <h3>What I work with</h3>
+        <dl class="skills">
+          <dt>Languages</dt><dd>C++, Python, Go, SQL, HTML, CSS</dd>
+          <dt>Networking</dt><dd>TCP/IP, subnetting, routing and switching, DNS, DHCP, VLANs, SDN, QoS, socket programming, troubleshooting</dd>
+          <dt>Network tools</dt><dd>Mininet, Ryu, OpenFlow, Open vSwitch, Cisco Packet Tracer, Wireshark</dd>
+          <dt>Distributed systems</dt><dd>consistent hashing, quorum replication, leader election, failure detection, crash recovery</dd>
+          <dt>Core CS</dt><dd>data structures and algorithms, OOP, operating systems, DBMS, computer networks</dd>
+          <dt>Tools</dt><dd>Git, GitHub, Docker, Linux</dd>
+        </dl>
+      </div>
+    </div>
+  </section>
+
+  <section class="notes">
+    <p><b>Want the detail?</b> Each project above has a study page that explains it from zero: a plain story, the words you need, the parts, a working model you can try, and the trade-offs.</p>
+    <a class="btn" href="hub/index.html">Open the study notes</a>
+  </section>
+</main>
+
+<footer class="foot">
+  <p>Rithvik Mukka · plain HTML and CSS, no frameworks, no tracking.</p>
+</footer>
+
+<script>
+document.getElementById('theme').addEventListener('click', function () {
+  var cur = document.documentElement.getAttribute('data-theme');
+  var dark = cur ? cur === 'dark' : (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches);
+  var next = dark ? 'light' : 'dark';
+  document.documentElement.setAttribute('data-theme', next);
+  try { localStorage.setItem('ihub.theme', next); } catch (e) {}
+});
+</script>
+</body>
+</html>

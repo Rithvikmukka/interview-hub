@@ -34,7 +34,7 @@ Each project is one file, `site/js/data/<id>.js`, which sets `window.PROJECTS.<i
 | `pitch` | `{ short, long }` | 30-second and 2-minute pitches. |
 | `weaknesses` | `[{ issue, where, answer }]` | Honest limits. |
 | `corrections` | `[{ claim, reality }]` | Docs vs code. |
-| `role` | `{ summary, items: string[], caution }` | My part. |
+| `role` | `{ summary, items: string[], caution }` | My focus: what I concentrated on within the team. Team wording, no commit counts. |
 | `questions` | `[{ lvl, q, a }]` | Drill cards; `lvl` is `"basic"`, `"deep"` or `"curveball"`. |
 
 Look at an existing file for the exact shape of `flows` steps and architecture `edges`.

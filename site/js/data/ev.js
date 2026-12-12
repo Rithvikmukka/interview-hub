@@ -11,7 +11,7 @@ window.PROJECTS.ev = {
   repo: "https://github.com/Rithvikmukka/Ev-charge-allocation-system",
   local: "src/Ev-charge-allocation-system",
   stack: ["Go (programming language)", "HTTP between computers", "Hash ring (SHA-256)", "Automated tests (Go httptest)", "PowerShell demo scripts"],
-  team: "Built alone: all 11 commits are yours (3–12 March 2026). It was also your Distributed Systems case study (team 11).",
+  team: "A team project for the Distributed Systems case study (team 11), built 3–12 March 2026.",
   foundations: ["program-server", "client-request", "distributed", "concurrency"],
 
   intro: {
@@ -183,18 +183,18 @@ window.PROJECTS.ev = {
   ],
 
   pitch: {
-    short: "I built a booking system for electric-car charging slots that runs on a group of identical computers instead of one server. Each slot's data is copied to three computers, and a booking needs two of them to confirm, so the system keeps working if one crashes. To make sure two drivers can never get the same slot, every booking for a slot goes through one computer in charge of that slot, which checks and books it as a single locked step. I also built crash detection, automatic leader election, catch-up after a restart, and adding new computers while it runs. Each piece has its own test.",
+    short: "We built a booking system for electric-car charging slots that runs on a group of identical computers instead of one server. Each slot's data is copied to three computers, and a booking needs two of them to confirm, so the system keeps working if one crashes. To make sure two drivers can never get the same slot, every booking for a slot goes through one computer in charge of that slot, which checks and books it as a single locked step. We also built crash detection, automatic leader election, catch-up after a restart, and adding new computers while it runs. Each piece has its own test.",
     long: [
       "The problem is a classic one: lots of people grabbing a limited thing at the same moment, handled by several machines that can crash. I wanted a slot to never be given to two drivers, and the system to keep answering when a machine dies.",
       "Every machine runs the same Go program and they talk over HTTP. I place machines and slot names on a hash ring. A slot's primary is the first machine clockwise from it, and the next two machines keep copies, so there are three copies in total.",
       "For bookings I chose a 'primary per slot' design instead of a full consensus algorithm. Any machine can receive a booking and forwards it to that slot's primary. The primary locks the slot, checks it's free, books it, increases a version number, and sends the update to the two copies. It only reports success once two machines have it. Reads ask all three copies, need two answers, return the newest version, and fix any copy that's behind.",
       "Around that I added heartbeats every 2 seconds (more than 5 seconds of silence means failed), the bully algorithm to elect a leader, crash recovery where a restarted machine copies the newest data for its slots, and live joining where a new machine is announced to everyone and the ring is recalculated.",
-      "I built it in nine phases, each with a test. The key test sends two bookings for the same slot at the same time through two different machines and checks that exactly one succeeds. I also know where it stops short of production. Bookings fail for a slot whose primary is down, a booking that doesn't reach two confirmations isn't undone, and the leader isn't used for bookings yet. I can explain how I'd fix each one."
+      "We built it in nine phases, each with a test. The key test sends two bookings for the same slot at the same time through two different machines and checks that exactly one succeeds. I also know where it stops short of production. Bookings fail for a slot whose primary is down, a booking that doesn't reach two confirmations isn't undone, and the leader isn't used for bookings yet. I can explain how I'd fix each one."
     ]
   },
 
   weaknesses: [
-    { issue: "The elected leader doesn't actually do anything for bookings.", where: "election.go; each slot's primary comes from hashing.go", answer: "That's right. I built election as its own mechanism. Primaries come from the ring. The next step is to make the leader the only one allowed to change the member list, so every machine always has the same ring. That also prevents two primaries for one slot." },
+    { issue: "The elected leader doesn't actually do anything for bookings.", where: "election.go; each slot's primary comes from hashing.go", answer: "That's right. We built election as its own mechanism. Primaries come from the ring. The next step is to make the leader the only one allowed to change the member list, so every machine always has the same ring. That also prevents two primaries for one slot." },
     { issue: "If a slot's primary is down, that slot can't be booked.", where: "replication.go → forwarding to the primary", answer: "Failure detection marks the node failed but doesn't remove it from the ring. I'd build the ring from live members only, so the next copy becomes primary. Before taking over, it should read the newest version from two copies, and it needs a term number so the old primary's late writes get rejected." },
     { issue: "A booking that fails to reach 2 confirmations isn't undone.", where: "handlePrimaryReserve: the primary books before sending copies", answer: "The driver sees an error, but the slot stays BOOKED on the primary. Fixes: a two-step 'prepare, then commit' with the copies, or an automatic release when confirmations fall short, plus request IDs so a retry returns the original result." },
     { issue: "The member list is read without its lock in three places.", where: "primaryForKey, replicasForKey, StartElection", answer: "That's a data race with a node joining. Always read it through SnapshotMembership(). go test -race with a concurrent join would show it." },
@@ -214,14 +214,14 @@ window.PROJECTS.ev = {
   ],
 
   role: {
-    summary: "Everything: design, code, tests, docs and demo scripts. 11 commits, 3–12 March 2026.",
+    summary: "Within the team: the cluster's core logic, its tests, the demo scripts and the docs (March 2026).",
     items: [
-      "Planned the build in nine phases and wrote a test file for each.",
-      "Wrote the hash ring, copying with confirmations, read repair and primary forwarding.",
-      "Wrote heartbeats, the bully election, crash recovery and live joining.",
-      "Added zero-config startup for running on several laptops.",
-      "Wrote the PowerShell demo scripts and a small web dashboard (dev branch).",
-      "Wrote the docs: ALGORITHMS.md, DEMO.md, REPORT.md, QUICK_REFERENCE."
+      "Planning the build in nine phases, with a test file for each.",
+      "The hash ring, copying with confirmations, read repair and primary forwarding.",
+      "Heartbeats, the bully election, crash recovery and live joining.",
+      "Zero-config startup for running on several laptops.",
+      "The PowerShell demo scripts and a small web dashboard (dev branch).",
+      "The docs: ALGORITHMS.md, DEMO.md, REPORT.md, QUICK_REFERENCE."
     ]
   },
 

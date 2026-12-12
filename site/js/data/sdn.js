@@ -10,7 +10,7 @@ window.PROJECTS.sdn = {
   repo: "https://github.com/VasudevKishor/sdn-disaster-network",
   local: "src/sdn-disaster-network",
   stack: ["Mininet (network simulator)", "Open vSwitch (software switches)", "Ryu controller (Python)", "OpenFlow 1.3", "Linux HTB queues (bandwidth control)", "Linux bonding (backup network cards)", "iperf, tcpdump (measuring)", "Ubuntu Linux"],
-  team: "A four-person university project (the repo belongs to VasudevKishor). You wrote 4 of its 5 commits, including the main ~10,000-line implementation, a fix to the demo engine, the final test record and the operations guide. You got into SDN out of your own interest first (your notes, 5 October 2026).",
+  team: "A four-person university project (the repo belongs to VasudevKishor). Your focus was the main implementation (about 10,000 lines), a fix to the demo engine, the final test record and the operations guide. You got into SDN out of your own interest first (your notes, 5 October 2026).",
   foundations: ["network", "speed", "program-server"],
 
   intro: {
@@ -182,7 +182,7 @@ window.PROJECTS.sdn = {
       "Phase 2 added routing and failover across 20 switches. Routes are the fewest-hops path over working links, installed in advance. The first switch acts as a virtual router. Critical PCs have two bonded network cards on two switches. On any failure the controller changes only the rules that differ, destination end first. We tested all 552 device pairs and measured recovery at roughly 0.7 to 1.4 seconds.",
       "Phase 3 was the policy engine. Each mode gives each traffic type a minimum, desired and maximum speed. Admission control goes through services in priority order, tries up to four routes, checks every port's remaining capacity, and admits at full speed, a reduced speed, or rejects. Then it builds queues and rules and deploys them switch by switch, reading them back, with pause, partial status and rollback.",
       "Phase 4 was four live demos, one per team member: congestion, rerouting around a failure, adding a new device, and rolling back a half-finished update while one switch is cut off from the controller. All passed three full checked runs and 198 offline tests.",
-      "I wrote most of the repo, including the controllers, policy engine, test harnesses and operations guide. My favourite bug: the switch rejected our rules because the controller library wrote fields in an order the switch didn't accept, and I had to read the raw message format to find it."
+      "My focus was the controllers, policy engine, test harnesses and operations guide. My favourite bug: the switch rejected our rules because the controller library wrote fields in an order the switch didn't accept, and I had to read the raw message format to find it."
     ]
   },
 
@@ -205,13 +205,13 @@ window.PROJECTS.sdn = {
   ],
 
   role: {
-    summary: "Main implementer: 4 of 5 commits and most of the code and docs (October 2026).",
+    summary: "Within a four-person team: the controllers, the policy engine, the live tests and the docs (October 2026).",
     items: [
-      "Wrote the phased implementation: controllers, policy engine (model, deployment, operator), network inventories and layouts, live test harnesses and 15 docs.",
-      "Fixed routing for the new-device demo in the demo engine, with tests.",
-      "Ran and recorded the final Phase 4 test gate (three full checked runs).",
-      "Wrote PROJECT_GUIDE.md: how to launch, demo, validate and troubleshoot.",
-      "Studied Ryu and Mininet on your own before the project."
+      "The phased implementation: controllers, policy engine (model, deployment, operator), network inventories and layouts, live test harnesses and 15 docs.",
+      "Routing for the new-device demo in the demo engine, with tests.",
+      "Running and recording the final Phase 4 test gate (three full checked runs).",
+      "PROJECT_GUIDE.md: how to launch, demo, validate and troubleshoot.",
+      "Learning Ryu and Mininet before the project started."
     ],
     caution: "It's a four-person project with one demo per member. Say 'we' for the project and 'I' for what you built. Know all four demos, since you wrote the engine that runs them."
   },
@@ -222,7 +222,7 @@ window.PROJECTS.sdn = {
     { lvl: "basic", q: "Why use SDN here?", a: "Not because the features need it, since normal networks can prioritize and reroute. It's because disaster changes have to be applied consistently across many switches from one live view, and checked. One 'evacuation' command becomes coordinated changes on 20 switches." },
     { lvl: "basic", q: "What tools did you use?", a: "Mininet to simulate the network, Open vSwitch as the switches, Ryu as the controller using OpenFlow 1.3, Linux HTB queues for bandwidth guarantees, Linux bonding for backup network cards, and iperf and tcpdump to measure." },
     { lvl: "basic", q: "How does a message get from a field base in district A to the command centre in B?", a: "The PC asks for its gateway's address, and the controller answers directly. The first switch matches the exact rule, acts as the router (lowers the hop count, rewrites addresses), puts the packet in the right queue and sends it on. Every later switch just forwards along the pre-computed route: middle layer, backbone, B's middle layer, B's access switch." },
-    { lvl: "basic", q: "What did you personally do?", a: "I wrote most of the repo: the controllers, the policy engine and deployment, the network layouts, the live test harnesses and docs. I fixed the routing bug in the new-device demo, ran the final test gate, and wrote the operations guide. The four demos were split one per team member." },
+    { lvl: "basic", q: "What did you personally do?", a: "My focus was the controllers, the policy engine and deployment, the network layouts, the live test harnesses and docs. I fixed the routing bug in the new-device demo, ran the final test gate, and wrote the operations guide. The four demos were split one per team member." },
     { lvl: "deep", q: "How does admission control work?", a: "Services are handled in priority order. For each, try up to four routes. On each route, find the tightest port: capacity minus 0.5 Mbps reserve minus what's already promised. Give the desired speed if it fits, a reduced speed if at least the minimum fits, otherwise reject. Then reserve it on every port. If an essential service can't fit, strict mode aborts the whole plan." },
     { lvl: "deep", q: "What's the difference between a queue's minimum and maximum rate?", a: "The minimum is guaranteed when the link is busy. The maximum is a ceiling even when the link is empty. In between, a service can borrow unused bandwidth. That's why bulk used 38 Mbps in normal mode, then dropped to about 1 Mbps when evacuation capped it." },
     { lvl: "deep", q: "Why install rules from the destination end first?", a: "If the first switch starts sending on a new route before later switches have the matching rules, packets arrive where nothing knows what to do with them and get dropped. Building from the far end back means a route is complete before any traffic enters it." },

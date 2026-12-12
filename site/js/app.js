@@ -180,7 +180,7 @@
     if (p.pitch) sec('pitch', 'Say it in an interview', function () { return pitchBlock(p); });
     if (p.weaknesses && p.weaknesses.length) sec('weak', 'Honest limits', function () { return weakBlock(p.weaknesses); });
     if (p.corrections && p.corrections.length) sec('corr', 'Docs vs code', function () { return corrBlock(p.corrections); });
-    if (p.role) sec('role', 'My part', function () { return roleBlock(p.role); });
+    if (p.role) sec('role', 'My focus', function () { return roleBlock(p.role); });
     if (p.questions && p.questions.length) sec('drill', 'Practice questions', function () { return drillEntry(p); });
 
     var railLinks = h('div', { class: 'railbox' }, h('h4', null, 'On this page'));

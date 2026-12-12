@@ -48,7 +48,7 @@ Sections appear in this order, and only when the project's data has them:
 10. Say it in an interview (`pitch`): 30-second and 2-minute versions, with a practice timer.
 11. Honest limits (`weaknesses`): what an interviewer may find, and how to answer.
 12. Docs vs code (`corrections`): claims in the project docs that the code does not back.
-13. My part (`role`).
+13. My focus (`role`).
 14. Practice questions (`questions`): the entry point to the drill.
 
 A side rail lists the sections and highlights the one being read; on small screens it folds into a "Sections" button.

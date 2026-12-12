@@ -10,7 +10,7 @@ window.PROJECTS.gigcare = {
   repo: "https://github.com/Harvey-08/GigCare",
   local: "src/GigCare",
   stack: ["React (worker app + admin app)", "Node.js / Express (main server)", "Python Flask (two ML services)", "Gradient boosting (pricing)", "XGBoost + Isolation Forest + SHAP (fraud)", "NetworkX (fraud rings)", "Supabase / PostgreSQL", "Razorpay (UPI payouts, test mode)", "Docker Compose"],
-  team: "Team of five for the Guidewire DEVTrails 2026 hackathon (the repo belongs to Harvey-08). You made 13 of the 52 commits, between 15 and 17 April 2026.",
+  team: "Team of five for the Guidewire DEVTrails 2026 hackathon (the repo belongs to Harvey-08). Your focus was login, the database and the final integration, 15–17 April 2026.",
   foundations: ["client-request", "database", "services", "ml", "security"],
 
   intro: {
@@ -171,7 +171,7 @@ window.PROJECTS.gigcare = {
     { v: "30 min", l: "how often weather is checked", s: "scheduler.js" },
     { v: "₹374", l: "worked example: ₹640/day, 3 h evening rain", s: "the payout formula" },
     { v: "6", l: "separate services", s: "docker-compose.yml" },
-    { v: "13 of 52", l: "your commits", s: "git history" }
+    { v: "5", l: "people on the team", s: "DEVTrails team" }
   ],
 
   pitch: {
@@ -182,7 +182,7 @@ window.PROJECTS.gigcare = {
       "It's six services in Docker: a rider app and an admin app in React, a Node/Express main server, a weather watcher that runs every 30 minutes, and two Python services, one for pricing and one for fraud, on a Supabase Postgres database.",
       "Pricing uses gradient boosting on next week's forecast plus the zone's risk and the season, giving ₹80–250 a week. Tiers scale it. You also can't buy cover if heavy rain is forecast in the next 48 hours, otherwise people would only buy on rainy weeks.",
       "Fraud is the hard part, because automatic money is easy to abuse. Each claim goes through fixed rules (impossible speed, fake-GPS signature, one phone shared by 5+ accounts), then a graph that finds groups of accounts linked by phones or Wi-Fi, then an XGBoost probability with SHAP explanations. Trust above 0.85 is paid, the middle band is held, and the rest is flagged.",
-      "My part: email OTP login with Nodemailer and the Supabase setup, then in the final two days the admin trigger panel and route, the policy purchase flow, and making numbers and date calculations consistent across both dashboards. I'm upfront that the ML models were trained on made-up data. The pipeline is real, but the accuracy numbers aren't evidence."
+      "My focus: email OTP login with Nodemailer and the Supabase setup, then in the final two days the admin trigger panel and route, the policy purchase flow, and making numbers and date calculations consistent across both dashboards. I'm upfront that the ML models were trained on made-up data. The pipeline is real, but the accuracy numbers aren't evidence."
     ]
   },
 
@@ -209,15 +209,15 @@ window.PROJECTS.gigcare = {
   ],
 
   role: {
-    summary: "13 of 52 commits, 15–17 April 2026: login, database setup, and the final integration and consistency work.",
+    summary: "Within the team: login, database setup, and the final integration and consistency work (April 2026).",
     items: [
-      "Built email OTP login with Nodemailer (routes/auth.js).",
-      "Reconfigured the Supabase database connection and data access.",
-      "Made the 'initial completed system' integration commit (16 April).",
-      "Built the admin trigger route and panel (routes/admin.js, 7 commits; TriggerPanel.jsx; Dashboard.jsx).",
-      "Built the policy purchase flow (PolicyPurchase.jsx, 6 commits; routes/policies.js).",
-      "Made numbers consistent between the rider and admin dashboards, and fixed date and day calculations.",
-      "Debugged the fraud, pricing and weather services during integration."
+      "Email OTP login with Nodemailer (routes/auth.js).",
+      "The Supabase database connection and data access.",
+      "Joining the services into the first complete system (16 April).",
+      "The admin trigger route and panel (routes/admin.js, TriggerPanel.jsx, Dashboard.jsx).",
+      "The policy purchase flow (PolicyPurchase.jsx, routes/policies.js).",
+      "Consistent numbers between the rider and admin dashboards, and correct date and day calculations.",
+      "Debugging the fraud, pricing and weather services during integration."
     ],
     caution: "Don't claim you designed the ML models or the fraud-ring graph. Say you integrated and debugged them, and that you can explain how they work."
   },
